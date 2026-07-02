@@ -1,6 +1,55 @@
+@mixin respond($breakpoint) {
+    @if ($breakpoint ==350) {
+        @media (max-width: 1300px) {
+            @content;
+        }
+    }
+
+    @else if ($breakpoint ==450) {
+        @media (min-width: 371px) and (max-width: 1300px) {
+            @content;
+        }
+    }
+
+    @else if ($breakpoint ==650) {
+        @media (min-width: 577px) and (max-width: 1300px) {
+            @content;
+        }
+    }
+
+    @else if ($breakpoint ==850) {
+        @media (min-width: 769px) and (max-width: 1300px) {
+            @content;
+        }
+    }
+
+    @else if ($breakpoint ==1050) {
+        @media (min-width: 992px) and (max-width: 1300px) {
+            @content;
+        }
+    }
+
+    @else if ($breakpoint ==1200) {
+        @media (min-width: 1181px) and (max-width: 1300px) {
+            @content;
+        }
+    }
+}
+
 .Register {
     form {
-        label,h1 {
+        width: 35%;
+
+        @include respond(350) {
+            width: 75%;
+        }
+
+        @include respond(1050) {
+            width: 50%;
+        }
+
+        label,
+        h1 {
             color: white;
         }
     }

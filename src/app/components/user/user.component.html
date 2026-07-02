@@ -1,6 +1,10 @@
 <div class="card text-center rounded-4 py-3 px-2" [ngClass]="{ 'notUser': isAdmin || isClient }">
+  @if (isEditable) {
+  <img [src]="user?.img" class="card-img-top" alt="" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="openEdit('Image', 'default')">
+  }
+  @else {
   <img [src]="user?.img" class="card-img-top" alt="">
-
+  }
   <div class="card-body">
     <h5 class="card-title mb-3">
       @if (isEditable) {
@@ -18,7 +22,7 @@
         <i class="fa-regular fa-pen-to-square edit text-info" data-bs-toggle="modal" data-bs-target="#exampleModal"
           (click)="openEdit(item.key, user[item.key])"></i>
         }
-        <h6>{{ item.label }} :</h6>
+        <h6 style="font-size: 14px;">{{ item.label }} :</h6>
       </div>
 
       <div class="col-8">
@@ -50,12 +54,15 @@
           <option value="Male">Male</option>
           <option value="Female">Female</option>
         </select>
-        }@else {
+        } @else if (field === 'Image') {
+        <input type="file" class="form-control">
+        } @else {
         <input [type]="getInputType(field)" class="form-control" [(ngModel)]="value">
         }
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-info text-white" [attr.data-bs-dismiss]="canDismissModal ? 'modal' : null" (click)="saveChanges()">Save
+        <button type="button" class="btn btn-info text-white" [attr.data-bs-dismiss]="canDismissModal ? 'modal' : null"
+          (click)="saveChanges()">Save
           changes</button>
       </div>
     </div>
